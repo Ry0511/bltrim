@@ -1,0 +1,29 @@
+[sources]
+include = ["src/**/*.cpp", "src/**/*.h"]
+exclude = []
+
+[matrix]
+arch = ["x86"]
+build = ["dbg", "rel"]
+toolchain = ["msvc"]
+
+[[preset]]
+name = "{toolchain}-{arch}-{build}"
+
+[[variable]]
+key_on = "build"
+steps = [
+    ["dbg", ["setup", "build"]],
+    ["rel", ["setup", "build", "install", "check", "format"]],
+]
+
+[[variable]]
+key_on = "arch"
+plugin_dir = [
+    ["x86", "Binaries/Plugins/blcore"],
+]
+
+[[package]]
+archive = "{project}-{version}-{toolchain}-{arch}"
+preset = "*-rel"
+files = [{ include = ["bltrim.dll", "bltrim.pdb"], dest = "{plugin_dir}" }]
