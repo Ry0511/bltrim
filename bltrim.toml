@@ -1,0 +1,7 @@
+[bltrim]
+# The game reserves around 5MB for every thread it creates most of which likely don't use more than
+# 1MB. This patches most threads to use the set limit defined below, if you get a crash with
+# the error code 0xC00000FD then increase the value below.
+enable_stack_reserve_size = true
+# valid values are: 1 <= N <= 5
+stack_reserve_size_mb = 1

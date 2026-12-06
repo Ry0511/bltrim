@@ -11,13 +11,19 @@ FetchContent_Declare(
     GIT_REPOSITORY https://github.com/Ry0511/blcore.git
     GIT_TAG v0.2.1
 )
-FetchContent_MakeAvailable(blcore)
+FetchContent_Declare(
+    tomlplusplus
+    GIT_REPOSITORY https://github.com/marzer/tomlplusplus.git
+    GIT_TAG v3.5.1
+    GIT_SHALLOW TRUE
+)
+FetchContent_MakeAvailable(blcore tomlplusplus)
 
 file(GLOB_RECURSE BLTRIM_SOURCE_LIST CONFIGURE_DEPENDS src/bltrim/*.cpp src/bltrim/*.h)
 
 add_library(bltrim SHARED ${BLTRIM_SOURCE_LIST})
 target_include_directories(bltrim PRIVATE src)
-target_link_libraries(bltrim PRIVATE blcore::blcore)
+target_link_libraries(bltrim PRIVATE blcore::blcore tomlplusplus::tomlplusplus)
 target_compile_definitions(
     bltrim
     PRIVATE
@@ -31,6 +37,7 @@ if(MSVC)
 endif()
 
 install(TARGETS bltrim RUNTIME DESTINATION .)
+install(FILES bltrim.toml DESTINATION .)
 
 if(MSVC)
     install(FILES $<TARGET_PDB_FILE:bltrim> DESTINATION . OPTIONAL)

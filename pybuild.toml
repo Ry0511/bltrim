@@ -26,4 +26,4 @@ plugin_dir = [
 [[package]]
 archive = "{project}-{version}-{toolchain}-{arch}"
 preset = "*-rel"
-files = [{ include = ["bltrim.dll", "bltrim.pdb"], dest = "{plugin_dir}" }]
+files = [{ include = ["bltrim.dll", "bltrim.pdb", "bltrim.toml"], dest = "{plugin_dir}" }]
