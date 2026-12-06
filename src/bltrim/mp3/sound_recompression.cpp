@@ -114,7 +114,6 @@ int __cdecl create_in_memory_hook(void* buffer, USoundNodeWave* wave, void* devi
 ////////////////////////////////////////////////////////////////////////////////
 
 bool install_sound_recompression(const Config& config) {
-
     if (!config.enable_sound_recompression()) {
         BLCORE_INFO("enable_sound_recompression is off in bltrim.toml");
         return true;
@@ -170,11 +169,7 @@ bool install_sound_recompression(const Config& config) {
         &create_in_memory_hook,
         &_fn_create_in_memory
     );
-    if (!installed) {
-        return false;
-    }
-
-    return true;
+    return installed;
 }
 
 }  // namespace bltrim
