@@ -3,6 +3,14 @@
 A series of native patches that are aimed at reducing the overall memory usage of the Borderlands
 game. Also included here are various config file tweaks you can do to further reduce memory usage.
 
+# Installation
+
+> Ensure you have the [plugin loader](https://github.com/bl-sdk/pluginloader/releases) installed (comes with the PythonSDK)
+
+1. Grab the latest version of the [blcore](https://github.com/Ry0511/blcore/releases/latest)
+2. Grab the latest version of [bltrim](https://github.com/Ry0511/bltrim/releases/latest)
+3. Extract both archives into the root of your game install
+
 ## Dependencies
 
 | Library                                                                                                  | License                            | Reason                 |
