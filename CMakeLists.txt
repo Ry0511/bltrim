@@ -19,11 +19,14 @@ FetchContent_Declare(
 )
 FetchContent_MakeAvailable(blcore tomlplusplus)
 
+add_subdirectory(vendor/lame)
+add_subdirectory(vendor/stb_vorbis)
+
 file(GLOB_RECURSE BLTRIM_SOURCE_LIST CONFIGURE_DEPENDS src/bltrim/*.cpp src/bltrim/*.h)
 
 add_library(bltrim SHARED ${BLTRIM_SOURCE_LIST})
 target_include_directories(bltrim PRIVATE src)
-target_link_libraries(bltrim PRIVATE blcore::blcore tomlplusplus::tomlplusplus)
+target_link_libraries(bltrim PRIVATE blcore::blcore tomlplusplus::tomlplusplus lame::lame stb_vorbis::stb_vorbis)
 target_compile_definitions(
     bltrim
     PRIVATE

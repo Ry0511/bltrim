@@ -19,6 +19,9 @@ class Config {
 
     [[nodiscard]] bool enable_stack_reserve_size() const;
     [[nodiscard]] uint32_t stack_reserve_size_mb() const;
+    [[nodiscard]] bool enable_sound_recompression() const;
+    [[nodiscard]] uint32_t sound_recompression_quality() const;
+    [[nodiscard]] float sound_recompression_min_duration() const;
 
    private:
     toml::table m_Table;

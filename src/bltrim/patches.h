@@ -7,6 +7,8 @@ namespace bltrim {
 
 bool install_thread_stack_limit(const Config& config);
 
+bool install_sound_recompression(const Config& config);
+
 }  // namespace bltrim
 
 #endif  // BLTRIM_PATCHES_H

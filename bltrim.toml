@@ -3,5 +3,16 @@
 # 1MB. This patches most threads to use the set limit defined below, if you get a crash with
 # the error code 0xC00000FD then increase the value below.
 enable_stack_reserve_size = true
-# valid values are: 1 <= N <= 5
+# valid values are: 1 .. 5
 stack_reserve_size_mb = 1
+
+# The game stores its audio as Ogg Vorbis, which FMOD can't keep compressed in memory, so every
+# sound is decompressed in full when it's loaded, which takes several times the space of the Ogg.
+# This converts longer sounds to MP3, which FMOD plays without decompressing first. It can save
+# more than 500MB, at the cost of slightly worse audio. A sound is converted the first time it's
+# loaded, so the first load is slower; the MP3s are cached so next load is a simple look up.
+enable_sound_recompression = true
+# valid values are: 0 .. 9 (0 = least memory, 9 = most memory, tradeoff is audio quality and cache build time)
+sound_recompression_quality = 5
+# only compress sounds of this length in seconds or longer
+sound_recompression_min_duration = 2.5

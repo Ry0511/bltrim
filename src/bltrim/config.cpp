@@ -52,6 +52,35 @@ uint32_t Config::stack_reserve_size_mb() const {
     return DEFAULT_MB;
 }
 
+bool Config::enable_sound_recompression() const {
+    return get("bltrim.enable_sound_recompression", true);
+}
+
+uint32_t Config::sound_recompression_quality() const {
+    constexpr uint32_t DEFAULT_QUALITY{5};
+    constexpr uint32_t MAX_QUALITY{9};
+
+    const uint32_t value = get("bltrim.sound_recompression_quality", DEFAULT_QUALITY);
+    if (value <= MAX_QUALITY) {
+        return value;
+    }
+
+    warn_invalid("bltrim.sound_recompression_quality");
+    return DEFAULT_QUALITY;
+}
+
+float Config::sound_recompression_min_duration() const {
+    constexpr float DEFAULT_SECONDS{2.0F};
+
+    const float value = get("bltrim.sound_recompression_min_duration", DEFAULT_SECONDS);
+    if (value >= 0.0F) {
+        return value;
+    }
+
+    warn_invalid("bltrim.sound_recompression_min_duration");
+    return DEFAULT_SECONDS;
+}
+
 template <typename T>
 T Config::get(std::string_view path, T fallback) const {
     const auto node = m_Table.at_path(path);
