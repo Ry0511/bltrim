@@ -26,7 +26,12 @@ file(GLOB_RECURSE BLTRIM_SOURCE_LIST CONFIGURE_DEPENDS src/bltrim/*.cpp src/bltr
 
 add_library(bltrim SHARED ${BLTRIM_SOURCE_LIST})
 target_include_directories(bltrim PRIVATE src)
-target_link_libraries(bltrim PRIVATE blcore::blcore tomlplusplus::tomlplusplus lame::lame stb_vorbis::stb_vorbis)
+target_link_libraries(bltrim PRIVATE
+    blcore::blcore
+    tomlplusplus::tomlplusplus
+    lame::lame
+    stb_vorbis::stb_vorbis
+)
 target_compile_definitions(
     bltrim
     PRIVATE
@@ -34,14 +39,8 @@ target_compile_definitions(
     BLTRIM_VERSION_MINOR=${PROJECT_VERSION_MINOR}
     BLTRIM_VERSION_PATCH=${PROJECT_VERSION_PATCH}
 )
-
-if(MSVC)
-    target_compile_options(bltrim PRIVATE /W4 /EHsc /utf-8)
-endif()
+target_compile_options(bltrim PRIVATE ${TOOLCHAIN_WARNING_OPTIONS})
 
 install(TARGETS bltrim RUNTIME DESTINATION .)
 install(FILES bltrim.toml DESTINATION .)
-
-if(MSVC)
-    install(FILES $<TARGET_PDB_FILE:bltrim> DESTINATION . OPTIONAL)
-endif()
+install(FILES $<TARGET_PDB_FILE:bltrim> DESTINATION . OPTIONAL)

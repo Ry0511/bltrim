@@ -8,7 +8,4 @@ target_include_directories(
     PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/include
 )
 target_compile_definitions(lame PRIVATE HAVE_CONFIG_H _CRT_SECURE_NO_WARNINGS)
-
-if(MSVC)
-    target_compile_options(lame PRIVATE /W0)
-endif()
+target_compile_options(lame PRIVATE ${TOOLCHAIN_NO_WARNING_OPTIONS})
